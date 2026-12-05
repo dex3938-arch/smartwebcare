@@ -35,15 +35,45 @@ function rateLimited(ip: string) {
 
 const reply = (body: EnquiryResponse, status = 200) => NextResponse.json(body, { status });
 
-const supabaseUrl = () => (process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || "").replace(/\/$/, "");
-const supabaseKey = () => process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "";
+const env = (v: string | undefined) => (v ? v.trim() : "");
+const supabaseUrl = () => (env(process.env.SUPABASE_URL) || env(process.env.NEXT_PUBLIC_SUPABASE_URL)).replace(/\/$/, "");
+const supabaseKey = () => env(process.env.SUPABASE_SERVICE_ROLE_KEY) || env(process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY);
 
-async function saveToSupabase(row: Record<string, string | null>) {
-  const url = supabaseUrl();
-  const key = supabaseKey();
-  if (!url || !key) return null; // not configured
-  const table = process.env.SUPABASE_ENQUIRIES_TABLE || "enquiries";
-  const res = await fetch(`${url}/rest/v1/${encodeURIComponent(table)}`, {
+function escapeHtml(s: string) {
+  return s
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+}
+
+function formatEnquiryHtml(fields: ReturnType<typeof cleanEnquiry>, origin: string, page: string | null) {
+  const rows = [
+    ["Name", fields.name],
+    ["Email", fields.email],
+    ...(fields.phone ? [["Phone / WhatsApp", fields.phone]] : []),
+    ...(fields.website ? [["Website", fields.website]] : []),
+    ["Service", fields.service || "Not sure yet"],
+  ]
+    .map(
+      ([k, v]) =>
+        `<tr><td style="padding:6px 12px 6px 0;font-weight:600;color:#081b3a;vertical-align:top;">${escapeHtml(k)}</td><td style="padding:6px 0;color:#1e293b;">${escapeHtml(v)}</td></tr>`
+    )
+    .join("");
+
+  return `
+    <div style="font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:600px;color:#0f172a;line-height:1.5;">
+      <h2 style="margin:0 0 12px;color:#081b3a;">New enquiry — ${escapeHtml(SITE.name)}</h2>
+      <table style="border-collapse:collapse;width:100%;margin-bottom:16px;">${rows}</table>
+      <div style="padding:14px 16px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;white-space:pre-wrap;">${escapeHtml(fields.message)}</div>
+      <p style="margin:16px 0 0;font-size:12px;color:#64748b;">Sent from ${escapeHtml(origin + (page ?? ""))}</p>
+    </div>
+  `.trim();
+}
+
+async function insertSupabaseRow(url: string, key: string, table: string, row: Record<string, string | null>) {
+  return fetch(`${url}/rest/v1/${encodeURIComponent(table)}`, {
     method: "POST",
     headers: {
       apikey: key,
@@ -56,12 +86,41 @@ async function saveToSupabase(row: Record<string, string | null>) {
     body: JSON.stringify(row),
     cache: "no-store",
   });
-  if (!res.ok) console.error(`[enquiry] Supabase insert failed: HTTP ${res.status}`);
+}
+
+async function saveToSupabase(row: Record<string, string | null>) {
+  const url = supabaseUrl();
+  const key = supabaseKey();
+  if (!url || !key) return null; // not configured
+  const table = env(process.env.SUPABASE_ENQUIRIES_TABLE) || "enquiries";
+
+  let res = await insertSupabaseRow(url, key, table, row);
+  if (!res.ok) {
+    const errText = await res.text().catch(() => "");
+    console.error(`[enquiry] Supabase insert failed: HTTP ${res.status} ${errText.slice(0, 300)}`);
+
+    // Compatibility fallback if the live table is missing optional metadata columns (page/source/user_agent).
+    if (res.status === 400) {
+      const coreRow = {
+        name: row.name,
+        email: row.email,
+        phone: row.phone,
+        website: row.website,
+        service: row.service,
+        message: row.message,
+      };
+      res = await insertSupabaseRow(url, key, table, coreRow);
+      if (!res.ok) {
+        const retryText = await res.text().catch(() => "");
+        console.error(`[enquiry] Supabase core insert failed: HTTP ${res.status} ${retryText.slice(0, 300)}`);
+      }
+    }
+  }
   return res.ok;
 }
 
 async function notifyWebhook(payload: Record<string, unknown>) {
-  const url = process.env.ENQUIRY_WEBHOOK_URL;
+  const url = env(process.env.ENQUIRY_WEBHOOK_URL);
   if (!url) return null;
   const res = await fetch(url, {
     method: "POST",
@@ -69,28 +128,50 @@ async function notifyWebhook(payload: Record<string, unknown>) {
     body: JSON.stringify(payload),
     cache: "no-store",
   });
-  if (!res.ok) console.error(`[enquiry] Webhook failed: HTTP ${res.status}`);
+  if (!res.ok) {
+    const errText = await res.text().catch(() => "");
+    console.error(`[enquiry] Webhook failed: HTTP ${res.status} ${errText.slice(0, 300)}`);
+  }
   return res.ok;
 }
 
-async function notifyEmail(subject: string, text: string, replyTo: string) {
-  const key = process.env.RESEND_API_KEY;
-  const to = (process.env.ENQUIRY_TO_EMAIL || SITE.email).split(",").map((s) => s.trim()).filter(Boolean);
+async function notifyEmail(subject: string, text: string, html: string, replyTo: string) {
+  const key = env(process.env.RESEND_API_KEY);
+  const to = (env(process.env.ENQUIRY_TO_EMAIL) || SITE.email)
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
   if (!key || !to.length) return null;
+  const from = env(process.env.ENQUIRY_FROM_EMAIL) || `${SITE.name} Website <onboarding@resend.dev>`;
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
     body: JSON.stringify({
-      from: process.env.ENQUIRY_FROM_EMAIL || `${SITE.name} Website <onboarding@resend.dev>`,
+      from,
       to,
       reply_to: replyTo,
       subject,
       text,
+      html,
     }),
     cache: "no-store",
   });
-  if (!res.ok) console.error(`[enquiry] Email notification failed: HTTP ${res.status}`);
+  if (!res.ok) {
+    const errText = await res.text().catch(() => "");
+    console.error(`[enquiry] Email notification failed: HTTP ${res.status} ${errText.slice(0, 300)}`);
+  }
   return res.ok;
+}
+
+export async function GET() {
+  return NextResponse.json({
+    ok: true,
+    configured: {
+      supabase: Boolean(supabaseUrl() && supabaseKey()),
+      email: Boolean(env(process.env.RESEND_API_KEY)),
+      webhook: Boolean(env(process.env.ENQUIRY_WEBHOOK_URL)),
+    },
+  });
 }
 
 export async function POST(req: NextRequest) {
@@ -102,7 +183,7 @@ export async function POST(req: NextRequest) {
   } catch {
     return reply({ ok: false, error: "invalid" }, 400);
   }
-  if (!body || typeof body !== "object") return reply({ ok: false, error: "invalid" }, 400);
+  if (!body || typeof body !== "object" || Array.isArray(body)) return reply({ ok: false, error: "invalid" }, 400);
 
   // Bots fill the hidden field — accept quietly so they don't retry, but store nothing.
   if (typeof body.company_fax === "string" && body.company_fax.trim()) return reply({ ok: true });
@@ -120,6 +201,7 @@ export async function POST(req: NextRequest) {
 
   const page = typeof body.page === "string" ? body.page.slice(0, 300) : null;
   const source = typeof body.source === "string" ? body.source.slice(0, 40) : "website";
+  const origin = env(process.env.NEXT_PUBLIC_SITE_URL) ? SITE.url : req.nextUrl.origin || SITE.url;
   const row = {
     name: fields.name,
     email: fields.email,
@@ -133,18 +215,22 @@ export async function POST(req: NextRequest) {
   };
 
   const subject = `New enquiry — ${fields.service || "Website"} — ${fields.name}`;
-  const text = `${composeEnquiry(fields, SITE.name)}\n\n—\nSent from ${SITE.url}${page ?? ""}`;
+  const text = `${composeEnquiry(fields, SITE.name)}\n\n—\nSent from ${origin}${page ?? ""}`;
+  const html = formatEnquiryHtml(fields, origin, page);
 
   const results = await Promise.allSettled([
     saveToSupabase(row),
-    notifyWebhook({ type: "enquiry", site: SITE.url, created_at: new Date().toISOString(), ...row }),
-    notifyEmail(subject, text, fields.email),
+    notifyWebhook({ type: "enquiry", site: origin, created_at: new Date().toISOString(), ...row }),
+    notifyEmail(subject, text, html, fields.email),
   ]);
-  const outcomes = results.map((r) => (r.status === "fulfilled" ? r.value : false));
-  if (results.some((r) => r.status === "rejected")) console.error("[enquiry] A destination threw (network error).");
+  const outcomes = results.map((r) => {
+    if (r.status === "fulfilled") return r.value;
+    console.error("[enquiry] A destination threw:", r.reason instanceof Error ? r.reason.message : "network error");
+    return false;
+  });
 
   if (outcomes.every((o) => o === null)) {
-    console.error("[enquiry] No destination configured — set NEXT_PUBLIC_SUPABASE_URL + a Supabase key.");
+    console.error("[enquiry] No destination configured — set NEXT_PUBLIC_SUPABASE_URL + a Supabase key, RESEND_API_KEY, or ENQUIRY_WEBHOOK_URL.");
     return reply({ ok: false, error: "not_configured" }, 503);
   }
   if (outcomes.some((o) => o === true)) return reply({ ok: true });

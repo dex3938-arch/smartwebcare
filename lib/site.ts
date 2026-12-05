@@ -159,7 +159,6 @@ export const FOOTER_NAV = {
     { label: "Insights", href: "/insights" },
     { label: "Contact", href: "/contact" },
     { label: "Blog", href: "/blog" },
-    { label: "Sitemap", href: "/site-map" },
   ],
   services: [
     { label: "AI Agents & Automations", href: "/ai-agents" },

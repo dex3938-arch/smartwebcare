@@ -77,7 +77,11 @@ export function EnquiryForm({
     startedAt.current = Date.now();
     try {
       const raw = sessionStorage.getItem(DRAFT_KEY);
-      if (raw) setFields({ ...EMPTY_ENQUIRY, ...JSON.parse(raw) });
+      if (raw) {
+        const parsed = { ...EMPTY_ENQUIRY, ...JSON.parse(raw) };
+        setFields(parsed);
+        if (parsed.name || parsed.email || parsed.message) startedAt.current = Date.now() - 5_000;
+      }
     } catch {}
   }, []);
   useEffect(() => {
@@ -227,7 +231,15 @@ export function EnquiryForm({
           <Button href={telHref()} variant="secondary" onClick={() => track("phone_click", { location: "form-success" })}>
             <Phone className="h-4 w-4" aria-hidden /> Call {SITE.phone}
           </Button>
-          <Button type="button" variant="ghost" onClick={() => setStatus("idle")}>
+          <Button
+            type="button"
+            variant="ghost"
+            onClick={() => {
+              startedAt.current = Date.now();
+              setErrorKind(null);
+              setStatus("idle");
+            }}
+          >
             <RotateCcw className="h-4 w-4" aria-hidden /> Send another
           </Button>
         </div>
