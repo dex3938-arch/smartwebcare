@@ -1,5 +1,5 @@
-import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import Link from "@/components/ui/intent-link";
+import { ArrowUpRight } from "@/components/ui/icons";
 import { Carousel } from "@/components/motion/carousel";
 import { RingCarousel } from "@/components/motion/ring-carousel";
 import { getCompanyPages, SECTION_META, type CompanyPage } from "@/lib/company-pages";

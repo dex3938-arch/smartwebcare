@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/ui/intent-link";
 import { notFound } from "next/navigation";
-import { CalendarDays, Clock, ExternalLink, Lightbulb } from "lucide-react";
+import { CalendarDays, Clock, ExternalLink, Lightbulb } from "@/components/ui/icons";
 import { PageHero } from "@/components/sections/page-hero";
 import { Section } from "@/components/sections/blocks";
 import { CtaBand } from "@/components/sections/cta-band";
@@ -151,7 +151,7 @@ export default async function InsightArticle({ params }: Props) {
             <Toc items={toc} />
             <div className="glass mt-8 rounded-2xl p-5">
               <p className="font-semibold text-[var(--color-heading)]">Talk it through</p>
-              <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">A free 30-minute call with the founders about your situation.</p>
+              <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">A free 30-minute call with our team about your situation.</p>
               <Button href="/book-consultation" variant="accent" size="sm" className="mt-4 w-full">
                 Book a call
               </Button>

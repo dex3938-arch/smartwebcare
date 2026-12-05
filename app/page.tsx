@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ui/intent-link";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -21,7 +21,7 @@ import {
   Users,
   Zap,
   type LucideIcon,
-} from "lucide-react";
+} from "@/components/ui/icons";
 import { Button } from "@/components/ui/button";
 import { SwcHero } from "@/components/hero/swc-hero";
 import { CountUp } from "@/components/motion/count-up";
@@ -30,7 +30,6 @@ import { Tilt } from "@/components/motion/tilt";
 import { ScrollStatement } from "@/components/motion/scroll-statement";
 import { ServiceTabs } from "@/components/sections/service-tabs";
 import type { ScrollService } from "@/components/sections/service-scroller";
-import { TestimonialMarquee } from "@/components/sections/testimonial-marquee";
 import { WaveSeam } from "@/components/sections/wave-seam";
 import { NetworkField } from "@/components/art/network-field";
 import { FounderCard } from "@/components/people/founder-card";
@@ -38,8 +37,9 @@ import { TrackedLink } from "@/components/ui/tracked-link";
 import { RingCarousel } from "@/components/motion/ring-carousel";
 import { InsightCard } from "@/components/insights/insight-card";
 import { getInsights } from "@/lib/insights";
-import { ABOUT, CONSULT, CONTACT, HERO, SERVICES_INTRO, STATS, TESTIMONIAL_NOTE, TESTIMONIALS, TRUST, WHY } from "@/lib/home";
-import { PEOPLE } from "@/lib/people";
+import { ABOUT, CONSULT, CONTACT, EXPERTISE, HERO, SERVICES_INTRO, STATS, TRUST, WHY } from "@/lib/home";
+import { FOUNDER } from "@/lib/people";
+import { AchievementCard } from "@/components/people/achievement-card";
 import {
   CATEGORY_LABELS,
   CATEGORY_ORDER,
@@ -58,9 +58,9 @@ export const metadata = buildMetadata({
   title: "SmartWebCare - Branding & Marketing Agency",
   absoluteTitle: true,
   description:
-    "We're a branding & marketing agency that builds brands from scratch, scales them with strategy, and infuses purpose into every pixel. Personal branding, social media, performance marketing and AI.",
+    "SmartWebCare, founded by Jatin Gupta: websites, AI tools and marketing for growing businesses — from startup strategy and MVPs to branding, PR and growth.",
   path: "/",
-  eyebrow: "Branding & Marketing Agency",
+  eyebrow: "AI · Software · Marketing",
 });
 
 const ICONS: Record<string, LucideIcon> = {
@@ -127,7 +127,6 @@ export default async function HomePage() {
         .map(toScroll),
     })),
   ];
-  const [lead, ...rest] = TESTIMONIALS;
 
   return (
     <>
@@ -213,9 +212,9 @@ export default async function HomePage() {
           <p className="mt-6 text-[length:var(--text-lead)] leading-relaxed text-ink-soft">{SERVICES_INTRO.lead}</p>
         </div>
 
-        {/* Best Selling Services */}
+        {/* Popular Services */}
         <h3 className="mt-16 text-center font-sans text-[0.78rem] font-bold uppercase tracking-[0.22em] text-[var(--color-accent-text)]">
-          Best Selling Services
+          Popular Services
         </h3>
         <ul className="mt-6 grid gap-5 md:grid-cols-3">
           {bestSellers.map((s, i) => (
@@ -338,49 +337,42 @@ export default async function HomePage() {
       {/* ══════════════════════ Founders ══════════════════════ */}
       <section id="founders" className="container-wide pb-20 pt-10 md:pb-28 md:pt-14" aria-labelledby="founders-title">
         <div className="mb-12 max-w-3xl">
-          <p className="eyebrow mb-5">The founders</p>
+          <p className="eyebrow mb-5">The founder</p>
           <h2 id="founders-title" className="text-[length:var(--text-h2)]">
-            The Founders of This <em className="text-gradient italic">Juicy</em> Mess
+            The Founder Behind <em className="text-gradient italic">SmartWebCare</em>
           </h2>
         </div>
         <div className="grid gap-12 md:grid-cols-2 md:gap-8">
-          {PEOPLE.map((p, i) => (
-            <FounderCard key={p.name} person={p} id={`founder-${i}`} className={i === 1 ? "md:mt-20" : undefined} />
-          ))}
+          <FounderCard person={FOUNDER} id="founder-0" />
+          <AchievementCard className="md:mt-20" />
         </div>
       </section>
 
       <WaveSeam from="white" to="tint" />
 
-      {/* ══════════════════════ Testimonials ══════════════════════ */}
-      <section className="tint scroll-mt-24 pb-20 pt-6 md:pb-28 md:pt-10" aria-labelledby="work-title" id="testimonials">
-        <div className="container-wide">
-          <div className="grid gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-4">
-              <p className="eyebrow mb-5">Testimonials</p>
-              <h2 id="work-title" className="text-[length:var(--text-h2)]">
-                What Our Clients Are Saying <em className="text-gradient italic">(and Sipping On)</em>
-              </h2>
-              <p className="mt-6 max-w-sm text-[0.98rem] leading-relaxed text-ink-muted">{TESTIMONIAL_NOTE}</p>
-              <Button href="/clients" variant="primary" className="mt-8">
-                All client stories
-              </Button>
-            </div>
-            <Reveal className="lg:col-span-8">
-              <figure className="glass rounded-[28px] p-7 md:p-10">
-                <blockquote className="font-serif text-[clamp(1.5rem,2.7vw,2.4rem)] leading-[1.22] text-[var(--color-heading)]">
-                  &ldquo;{lead.quote}&rdquo;
-                </blockquote>
-                <figcaption className="mt-7 text-sm">
-                  <span className="font-semibold text-[var(--color-heading)]">{lead.role}</span>
-                  <span className="text-ink-muted"> — {lead.context}</span>
-                </figcaption>
-              </figure>
-            </Reveal>
+      {/* ══════════════════════ Founder expertise ══════════════════════ */}
+      <section className="cv-auto tint scroll-mt-24 pb-20 pt-6 md:pb-28 md:pt-10" aria-labelledby="expertise-title" id="expertise">
+        <div className="container-wide grid gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <p className="eyebrow mb-5">Founder expertise</p>
+            <h2 id="expertise-title" className="text-[length:var(--text-h2)]">
+              What Jatin brings to <em className="text-gradient italic">your brand</em>
+            </h2>
+            <p className="mt-6 max-w-sm text-[0.98rem] leading-relaxed text-ink-muted">
+              SmartWebCare is built on {FOUNDER.name}&rsquo;s experience across startups, marketing and technology.
+            </p>
+            <Button href="/about/founders" variant="primary" className="mt-8">
+              Meet Jatin Gupta
+            </Button>
           </div>
-        </div>
-        <div className="mt-14">
-          <TestimonialMarquee items={rest} />
+          <ul className="grid gap-3 sm:grid-cols-2 lg:col-span-8 lg:grid-cols-3">
+            {EXPERTISE.map((e, i) => (
+              <Reveal as="li" key={e} delay={(i % 3) * 0.05} className="glass flex items-center gap-3 rounded-2xl px-5 py-4 font-semibold text-[var(--color-heading)]">
+                <Check className="h-4 w-4 shrink-0 text-[var(--color-accent-text)]" strokeWidth={3} aria-hidden />
+                {e}
+              </Reveal>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -388,7 +380,7 @@ export default async function HomePage() {
 
       {/* ══════════════════════ Insights carousel ══════════════════════ */}
       {insights.length > 0 && (
-        <section className="container-wide pb-20 pt-16 md:pb-28 md:pt-24" aria-labelledby="insights-home-title">
+        <section className="cv-auto container-wide pb-20 pt-16 md:pb-28 md:pt-24" aria-labelledby="insights-home-title">
           <div className="mb-10 flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div className="max-w-2xl">
               <p className="eyebrow mb-4">Insights</p>
@@ -409,7 +401,7 @@ export default async function HomePage() {
       )}
 
       {/* ══════════════════════ Free consultation (navy) ══════════════════════ */}
-      <section id="consultation" className="navy relative overflow-hidden pb-24 pt-10 md:pb-32 md:pt-14" aria-labelledby="consult-title">
+      <section id="consultation" className="cv-auto navy relative overflow-hidden pb-24 pt-10 md:pb-32 md:pt-14" aria-labelledby="consult-title">
         <div aria-hidden className="grid-bg pointer-events-none absolute inset-0 opacity-70" />
         <div aria-hidden className="pointer-events-none absolute -left-40 top-1/2 h-[560px] w-[560px] -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(37,99,235,0.4),transparent)]" />
         <div className="container-wide relative grid items-center gap-12 lg:grid-cols-12">
@@ -420,9 +412,11 @@ export default async function HomePage() {
             <h2 id="consult-title" className="mt-6 text-[length:var(--text-h2)]">
               {CONSULT.title}
             </h2>
-            <p className="mt-5 font-serif text-[clamp(1.6rem,2.6vw,2.3rem)] italic">
-              <span className="text-gradient">{CONSULT.worth}</span>
-            </p>
+            {CONSULT.worth && (
+              <p className="mt-5 font-serif text-[clamp(1.6rem,2.6vw,2.3rem)] italic">
+                <span className="text-gradient">{CONSULT.worth}</span>
+              </p>
+            )}
             <p className="mt-4 max-w-xl text-[length:var(--text-lead)] leading-relaxed text-ink-soft">{CONSULT.lead}</p>
           </div>
           <div className="lg:col-span-5">
@@ -505,7 +499,7 @@ export default async function HomePage() {
       </section>
 
       {/* ══════════════════════ Explore (internal links) ══════════════════════ */}
-      <section className="container-wide pb-10" aria-label="Explore by industry and location">
+      <section className="cv-auto container-wide pb-10" aria-label="Explore by industry and location">
         <div className="grid gap-14 border-t border-[var(--color-border)] pt-14 lg:grid-cols-2">
           <div>
             <p className="eyebrow">Industries we know</p>

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/intent-link";
 import {
   ArrowRight,
   BarChart3,
@@ -24,7 +24,7 @@ import {
   TrendingUp,
   Users,
   type LucideIcon,
-} from "lucide-react";
+} from "@/components/ui/icons";
 import { PageHero } from "@/components/sections/page-hero";
 import { Section } from "@/components/sections/blocks";
 import { CtaBand } from "@/components/sections/cta-band";
@@ -43,7 +43,9 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { SECTION_META, getCompanyPages, type CompanyBlock, type CompanyPage } from "@/lib/company-pages";
 import { getServiceMenu } from "@/lib/content";
 import { STATS } from "@/lib/home";
-import { PEOPLE } from "@/lib/people";
+import { ACHIEVEMENTS, FOUNDER } from "@/lib/people";
+import { SITE } from "@/lib/site";
+import { AchievementCard } from "@/components/people/achievement-card";
 import { faqSchema } from "@/lib/schema";
 import { stripMarkup } from "@/lib/markup";
 import { cn } from "@/lib/utils";
@@ -202,10 +204,23 @@ function Block({ block, index }: { block: CompanyBlock; index: number }) {
       );
     case "founders":
       return (
-        <section aria-label="Founders" className="container-wide mt-16 grid gap-12 md:mt-20 md:grid-cols-2 md:gap-10">
-          {PEOPLE.map((p, i) => (
-            <FounderCard key={p.name} person={p} headingLevel={2} id={`founder-${i}`} />
-          ))}
+        <section aria-label="Founder and achievements" className="container-wide mt-16 grid gap-12 md:mt-20 md:grid-cols-2 md:gap-10">
+          <JsonLd
+            data={{
+              "@context": "https://schema.org",
+              "@type": "ProfilePage",
+              mainEntity: {
+                "@type": "Person",
+                name: FOUNDER.name,
+                jobTitle: `${FOUNDER.role}, ${SITE.name}`,
+                worksFor: { "@type": "Organization", name: SITE.name, url: SITE.url },
+                image: [`${SITE.url}${FOUNDER.photoUrl}`, `${SITE.url}${ACHIEVEMENTS.photoUrl}`],
+                sameAs: [FOUNDER.linkedin],
+              },
+            }}
+          />
+          <FounderCard person={FOUNDER} headingLevel={2} id="founder-0" />
+          <AchievementCard className="md:mt-20" />
         </section>
       );
     case "form": {

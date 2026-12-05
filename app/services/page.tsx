@@ -1,8 +1,8 @@
 import { PageHero } from "@/components/sections/page-hero";
 import { CtaBand } from "@/components/sections/cta-band";
 import { ServiceShowcase } from "@/components/sections/service-showcase";
-import Link from "next/link";
-import { ArrowRight, BookOpen, Route, Sparkles } from "lucide-react";
+import Link from "@/components/ui/intent-link";
+import { ArrowRight, BookOpen, Route, Sparkles } from "@/components/ui/icons";
 import { Button } from "@/components/ui/button";
 import { Carousel } from "@/components/motion/carousel";
 import { NetworkField } from "@/components/art/network-field";
@@ -41,7 +41,7 @@ export default function ServicesPage() {
         crumbs={[{ name: "Services", href: "/services" }]}
         eyebrow={`${total} services · 4 disciplines`}
         title="Everything a brand needs to grow."
-        lead="From raw ideas to ripe identities: strategy, content, performance, design and AI — built to work together, or to slot into what you already have."
+        lead="Websites, AI, branding and marketing — built to work together, or to slot into what you already have."
         artSeed="services-index"
         actions={
           <Button href="/contact" variant="accent" size="lg">

@@ -1,6 +1,6 @@
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowUpRight, Globe2, MapPin } from "lucide-react";
+import Link from "@/components/ui/intent-link";
+import { ArrowUpRight, Globe2, MapPin } from "@/components/ui/icons";
 import { INDIA_MAP, INDIA_PINS, WORLD_MAP, WORLD_PINS } from "@/lib/map-points";
 import { SITE } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -57,7 +57,7 @@ function IndiaCard() {
               </span>
               <span
                 className={cn(
-                  "pointer-events-none absolute top-1/2 -translate-y-1/2 whitespace-nowrap rounded-md bg-[#081b3a]/85 px-1.5 py-0.5 text-[0.7rem] font-semibold leading-tight text-white backdrop-blur-sm transition-opacity duration-200",
+                  "pointer-events-none absolute top-1/2 -translate-y-1/2 whitespace-nowrap rounded-md bg-[#081b3a]/85 px-1.5 py-0.5 text-[0.7rem] font-semibold leading-tight text-white transition-opacity duration-200",
                   p.side === "left" ? "right-full mr-0.5" : "left-full ml-0.5",
                   p.primary ? "opacity-100" : "opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100"
                 )}

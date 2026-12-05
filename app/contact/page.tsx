@@ -1,14 +1,14 @@
 import Image from "next/image";
 import { ExploreCarousel } from "@/components/sections/explore-carousel";
-import Link from "next/link";
-import { ArrowUpRight, CalendarDays, Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import Link from "@/components/ui/intent-link";
+import { ArrowUpRight, CalendarDays, Clock, Mail, MapPin, MessageCircle, Phone } from "@/components/ui/icons";
 import { Breadcrumbs } from "@/components/seo/breadcrumbs";
 import { EnquiryForm } from "@/components/contact/enquiry-form";
 import { Button } from "@/components/ui/button";
 import { getServices } from "@/lib/content";
 import { SITE, telHref } from "@/lib/site";
 import { TrackedLink } from "@/components/ui/tracked-link";
-import { PEOPLE } from "@/lib/people";
+import { FOUNDER } from "@/lib/people";
 import { buildMetadata } from "@/lib/metadata";
 import { PROMISES } from "@/lib/home";
 import { WHATSAPP_DISPLAY, whatsappHref } from "@/lib/whatsapp";
@@ -16,7 +16,7 @@ import { WHATSAPP_DISPLAY, whatsappHref } from "@/lib/whatsapp";
 export const metadata = buildMetadata({
   title: "Start a Project — Contact SmartWebCare",
   description:
-    "Tell SmartWebCare about your brand. Quick enquiry, one-touch WhatsApp, or a free 30-minute consultation with the founders.",
+    "Tell SmartWebCare about your brand. Quick enquiry, one-touch WhatsApp, a call, or a free 30-minute consultation with our team.",
   path: "/contact",
   eyebrow: "Start a project",
 });
@@ -44,30 +44,25 @@ export default function ContactPage() {
             </span>
           </h1>
           <p className="rise mt-7 max-w-md text-[length:var(--text-lead)] leading-relaxed text-ink-soft" style={{ ["--i" as string]: 1 }}>
-            Three ways in — pick whichever is fastest for you. You&rsquo;ll be talking to the founders.
+            Three ways in — pick whichever is fastest for you. You&rsquo;ll be talking to the people who do the work.
           </p>
 
           <div className="fade-up mt-10 flex items-center gap-4" style={{ ["--i" as string]: 2 }}>
-            <div className="flex -space-x-3">
-              {PEOPLE.map((p) =>
-                p.photo ? (
-                  <Image
-                    key={p.name}
-                    src={p.photo}
-                    alt=""
-                    width={56}
-                    height={56}
-                    sizes="56px"
-                    className="h-14 w-14 rounded-full object-cover ring-2 ring-white shadow-[var(--shadow-soft)]"
-                    style={{ objectPosition: p.focal }}
-                  />
-                ) : null
-              )}
-            </div>
+            {FOUNDER.photo && (
+              <Image
+                src={FOUNDER.photo}
+                alt=""
+                width={56}
+                height={56}
+                sizes="56px"
+                className="h-14 w-14 rounded-full object-cover ring-2 ring-white shadow-[var(--shadow-soft)]"
+                style={{ objectPosition: FOUNDER.focal }}
+              />
+            )}
             <p className="text-sm leading-snug text-ink-muted">
-              Khyati Arora &amp; Kartik Sahni
+              {FOUNDER.name}
               <br />
-              Co-founders
+              {FOUNDER.role}, {SITE.name}
             </p>
           </div>
 
@@ -104,7 +99,7 @@ export default function ContactPage() {
                   </span>
                   <span>
                     <span className="block font-semibold text-[var(--color-heading)]">Book a free consultation</span>
-                    <span className="block text-sm text-ink-muted">30 minutes with the founders</span>
+                    <span className="block text-sm text-ink-muted">30 minutes with our team</span>
                   </span>
                 </span>
                 <ArrowUpRight className="h-4 w-4 text-ink-muted transition-transform group-hover:rotate-45" aria-hidden />

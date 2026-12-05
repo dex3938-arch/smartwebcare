@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { RefreshCw, Sparkles } from "lucide-react";
+import { RefreshCw, Sparkles } from "@/components/ui/icons";
 import { Button } from "@/components/ui/button";
 import { ResultList, SelectInput, TextInput, toolCard, CopyButton } from "./ui";
 

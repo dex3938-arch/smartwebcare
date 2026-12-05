@@ -16,6 +16,7 @@ import { COMPANY_PAGES, SECTION_META } from "@/lib/company-pages";
 import { INSIGHT_TOPICS, getInsights } from "@/lib/insights";
 import { SUBPAGE_KINDS, getSubpages } from "@/lib/subpages";
 import { SITE } from "@/lib/site";
+import { ACHIEVEMENTS, FOUNDER } from "@/lib/people";
 
 /*
   One inventory of indexable URLs, grouped for clarity. It feeds:
@@ -40,6 +41,42 @@ export type SitemapEntry = {
 export type SitemapGroup = { slug: string; title: string; description: string; entries: () => Promise<SitemapEntry[]> };
 
 const SUBPAGES_UPDATED = "2026-11-01";
+
+/*
+  Pages whose content changed on a known date — set here so search engines see a true
+  <lastmod> (2026-12-05: new founder Jatin Gupta + achievements, phone, email, LinkedIn).
+*/
+const CONTENT_UPDATED = "2026-12-05";
+const UPDATED_PATHS = new Set([
+  "/",
+  "/about",
+  "/about/founders",
+  "/clients",
+  "/clients/working-with-us",
+  "/services",
+  "/blog",
+  "/about/our-story",
+  "/about/why-smartwebcare",
+  "/contact",
+  "/contact/faq",
+  "/book-consultation",
+  "/faq",
+  "/privacy-policy",
+  "/terms-and-conditions",
+  "/refund-policy",
+  "/disclaimer",
+]);
+
+/** Images shown on a page — listed in the image sitemap so new photos get indexed. */
+const PAGE_IMAGES: Record<string, { url: string; title: string }[]> = (() => {
+  const founder = { url: FOUNDER.photoUrl ?? "", title: `${FOUNDER.name}, ${FOUNDER.role} of ${SITE.name}` };
+  const awards = { url: ACHIEVEMENTS.photoUrl, title: `${FOUNDER.name}: ${ACHIEVEMENTS.title.toLowerCase()}` };
+  return { "/": [founder, awards], "/about": [founder, awards], "/about/founders": [founder, awards], "/contact": [founder] };
+})();
+
+function finalize(e: SitemapEntry): SitemapEntry {
+  return UPDATED_PATHS.has(e.path) ? { ...e, lastModified: CONTENT_UPDATED } : e;
+}
 
 export const SITEMAP_GROUPS: SitemapGroup[] = [
   {
@@ -156,10 +193,21 @@ const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 
 const XML_HEADERS = { "Content-Type": "application/xml; charset=utf-8", "Cache-Control": "public, max-age=3600" };
 
-export function sitemapIndexResponse() {
+async function groupEntries(group: SitemapGroup) {
+  const seen = new Set<string>();
+  return (await group.entries()).filter((e) => (seen.has(e.path) ? false : (seen.add(e.path), true))).map(finalize);
+}
+
+export async function sitemapIndexResponse() {
+  const rows = await Promise.all(
+    SITEMAP_GROUPS.map(async (g) => {
+      const latest = (await groupEntries(g)).reduce((max, e) => (e.lastModified && e.lastModified > max ? e.lastModified : max), "");
+      return `  <sitemap><loc>${esc(`${SITE.url}/sitemaps/${g.slug}.xml`)}</loc>${latest ? `<lastmod>${latest.slice(0, 10)}</lastmod>` : ""}</sitemap>`;
+    })
+  );
   const body = `<?xml version="1.0" encoding="UTF-8"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${SITEMAP_GROUPS.map((g) => `  <sitemap><loc>${esc(`${SITE.url}/sitemaps/${g.slug}.xml`)}</loc></sitemap>`).join("\n")}
+${rows.join("\n")}
 </sitemapindex>
 `;
   return new Response(body, { headers: XML_HEADERS });
@@ -168,15 +216,14 @@ ${SITEMAP_GROUPS.map((g) => `  <sitemap><loc>${esc(`${SITE.url}/sitemaps/${g.slu
 export async function sitemapGroupResponse(slug: string) {
   const group = SITEMAP_GROUPS.find((g) => g.slug === slug);
   if (!group) return new Response("Not found", { status: 404 });
-  const seen = new Set<string>();
-  const urls = (await group.entries())
-    .filter((e) => (seen.has(e.path) ? false : (seen.add(e.path), true)))
-    .map(
-      (e) =>
-        `  <url><loc>${esc(`${SITE.url}${e.path}`)}</loc>${e.lastModified ? `<lastmod>${e.lastModified.slice(0, 10)}</lastmod>` : ""}<changefreq>${e.changeFrequency}</changefreq><priority>${e.priority.toFixed(1)}</priority></url>`
-    );
+  const urls = (await groupEntries(group)).map((e) => {
+    const images = (PAGE_IMAGES[e.path] ?? [])
+      .map((i) => `<image:image><image:loc>${esc(`${SITE.url}${i.url}`)}</image:loc><image:title>${esc(i.title)}</image:title></image:image>`)
+      .join("");
+    return `  <url><loc>${esc(`${SITE.url}${e.path}`)}</loc>${e.lastModified ? `<lastmod>${e.lastModified.slice(0, 10)}</lastmod>` : ""}<changefreq>${e.changeFrequency}</changefreq><priority>${e.priority.toFixed(1)}</priority>${images}</url>`;
+  });
   const body = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${urls.join("\n")}
 </urlset>
 `;

@@ -1,4 +1,5 @@
 import type { Faq } from "@/lib/subpages";
+import { withContacts } from "@/lib/site";
 
 /*
   Sub-pages of About, Testimonials and Contact. Built only from facts the business has
@@ -33,11 +34,11 @@ export type CompanyPage = {
 
 export const SECTION_META = {
   about: { label: "About", href: "/about" },
-  clients: { label: "Testimonials", href: "/clients" },
+  clients: { label: "Achievements", href: "/clients" },
   contact: { label: "Contact", href: "/contact" },
 } as const;
 
-export const COMPANY_PAGES: CompanyPage[] = [
+export const COMPANY_PAGES: CompanyPage[] = withContacts([
   /* ─────────────────────────────── About ─────────────────────────────── */
   {
     section: "about",
@@ -48,15 +49,15 @@ export const COMPANY_PAGES: CompanyPage[] = [
     title: "From raw ideas to brands people remember.",
     metaTitle: "Our Story — Why SmartWebCare Exists",
     metaDescription:
-      "The story behind SmartWebCare: two founders who believe brand-building is a responsibility, and an agency built to build, scale and grow brands with purpose.",
+      "The story behind SmartWebCare, founded by Jatin Gupta: an agency that treats brand-building as a responsibility and builds, scales and grows brands with purpose.",
     lead: "SmartWebCare started with a simple belief: every business has a story worth telling well, and most never get the partner they need to tell it.",
     blocks: [
       {
         type: "text",
-        heading: "It started with a frustration",
+        heading: "The problem we set out to fix",
         paragraphs: [
-          "Before SmartWebCare, our founders kept meeting the same kind of business owner. They had a good product and real customers, but their brand looked like an afterthought: a logo made in a hurry, social pages that went quiet for weeks, a website nobody had touched since launch.",
-          "Most of them had already tried an agency. The story was usually the same: an exciting pitch, a templated plan, then slow replies once the contract was signed. Nobody had sat down to understand the business first.",
+          "Many business owners are in the same spot. They have a good product and real customers, but their brand looked like an afterthought: a logo made in a hurry, social pages that went quiet for weeks, a website nobody had touched since launch.",
+          "Many have already tried an agency and know the pattern: an exciting pitch, a templated plan, then slow replies once the contract is signed. Nobody sits down to understand the business first.",
           "SmartWebCare was built to be the opposite of that experience. We start by learning how your business actually makes money, who it serves and what makes it different, and only then decide what to design, post or build.",
         ],
       },
@@ -87,12 +88,12 @@ export const COMPANY_PAGES: CompanyPage[] = [
         heading: "Where we are today",
         paragraphs: [
           "Today SmartWebCare is a full-service branding, marketing and AI studio based in New Delhi, working with businesses across India and abroad. The work ranges from product packaging and Instagram presence to [web development](/web-development), [SEO](/seo) and [AI automation](/ai-automations).",
-          "The approach hasn't changed: combine design thinking, content creativity and real-time data to craft stories that convert. Read how that works day to day on [how we work](/about/how-we-work), or meet [the founders](/about/founders).",
+          "The approach hasn't changed: combine design thinking, content creativity and real-time data to craft stories that convert. Read how that works day to day on [how we work](/about/how-we-work), or meet [the founder](/about/founders).",
         ],
       },
     ],
     faqs: [
-      { q: "What kind of businesses does SmartWebCare work with?", a: "Founders launching a first product, established businesses refreshing how they look online, and professionals building a personal brand. Clients range from skincare and coffee brands to coaches, creators and B2B companies." },
+      { q: "What kind of businesses does SmartWebCare work with?", a: "Founders launching a first product, established businesses refreshing how they look online, and professionals building a personal brand. That includes startups, D2C brands, professionals and B2B companies." },
       { q: "Is SmartWebCare only for Indian businesses?", a: "No. We're based in New Delhi and work with businesses across India, and we also support brands in markets such as the UAE, UK, US, Canada and Australia." },
       { q: "Do you only do social media?", a: "No. We cover branding, design, websites, search, performance marketing and AI automation as well, so one team can carry a brand from first idea to steady growth. Browse [all services](/services)." },
     ],
@@ -100,50 +101,45 @@ export const COMPANY_PAGES: CompanyPage[] = [
   {
     section: "about",
     slug: "founders",
-    navLabel: "Founders",
-    blurb: "Meet Khyati Arora and Kartik Sahni.",
-    eyebrow: "About · Founders",
-    title: "Meet the founders.",
-    metaTitle: "Founders — Khyati Arora & Kartik Sahni",
+    navLabel: "Founder",
+    blurb: "Meet Jatin Gupta, founder of SmartWebCare, and his achievements.",
+    eyebrow: "About · Founder",
+    title: "Meet the founder.",
+    metaTitle: "Jatin Gupta — Founder of SmartWebCare",
     metaDescription:
-      "Meet SmartWebCare's co-founders: Khyati Arora, a decade in social media and brand building, and Kartik Sahni, who has crafted brands from scratch for 5+ years.",
-    lead: "SmartWebCare is founder-led. When you book a consultation, you speak with the people who will shape your strategy.",
+      "Meet Jatin Gupta, founder of SmartWebCare: one partner for websites, AI and marketing, with recognition at industry award ceremonies. Connect on LinkedIn.",
+    lead: "SmartWebCare was founded by Jatin Gupta to give growing businesses one partner for their website, AI tools and marketing.",
     blocks: [
       { type: "founders" },
       {
-        type: "split",
-        heading: "Two halves of the same brief",
-        left: {
-          title: "Khyati — strategy with soul",
-          items: [
-            "A decade of hands-on work in social media and brand building.",
-            "Turns scattered ideas into stories that stop the scroll and stick.",
-            "Keeps every plan anchored to what makes the brand human.",
-          ],
-        },
-        right: {
-          title: "Kartik — marketing with bite",
-          items: [
-            "More than five years crafting brands from scratch.",
-            "Brings bold ideas and sharp commercial instincts to every launch.",
-            "Loves building things that last beyond one campaign.",
-          ],
-        },
+        type: "checklist",
+        heading: "Jatin's areas of expertise",
+        intro: "The experience SmartWebCare brings to every project.",
+        items: [
+          { title: "Startup Consulting & Business Mentoring", body: "Helping founders shape the business, plan the next stage and avoid costly early mistakes." },
+          { title: "Equity & Debt Funding", body: "Guidance on getting ready to raise and presenting the business to investors and lenders." },
+          { title: "MVP Development & IT Consulting", body: "Turning an idea into a first working product, and choosing technology that can grow." },
+          { title: "Legal Compliance", body: "Keeping launches and marketing on the right side of the rules, with specialists where needed." },
+          { title: "Marketing, Branding & Growth Hacking", body: "Positioning, brand identity and fast, measurable experiments to find what grows the business." },
+          { title: "Influencer Marketing, Brand Collabs & Celebrity Endorsements", body: "Partnerships with creators, brands and well-known faces to reach new audiences." },
+          { title: "PR & Digital Services", body: "Press, digital presence and reputation that build trust." },
+          { title: "Event Planning & Product Photoshoots", body: "Launch events and product imagery that make a brand look as good as it is." },
+        ],
       },
       {
         type: "text",
-        heading: "Why founder-led matters to you",
+        heading: "Why Jatin started SmartWebCare",
         paragraphs: [
-          "In many agencies the senior people win the pitch and juniors run the account. At SmartWebCare the founders stay close to the work: they lead the first conversations, guide the strategy and remain reachable when decisions need a quick answer.",
-          "That keeps the thinking consistent from the first call to the hundredth post, and it means the people who promised the plan are accountable for delivering it.",
-          "You can see how a typical engagement runs on [how we work](/about/how-we-work), or start the conversation with a [free 30-minute consultation](/book-consultation).",
+          "Growing businesses usually juggle separate people for their website, social media, ads and automation, and nobody owns the whole picture. SmartWebCare brings that work under one roof, so the website, the content and the AI tools all pull in the same direction.",
+          "Jatin works closely with founders and startups on strategy and growth, and that experience shapes how SmartWebCare plans every project: start from the business goal, then choose the channels that serve it.",
+          "You can follow his work and milestones on [LinkedIn](https://www.linkedin.com/in/jatinonline/), see how a typical engagement runs on [how we work](/about/how-we-work), or start the conversation with a [free 30-minute consultation](/book-consultation).",
         ],
       },
     ],
     faqs: [
-      { q: "Will I speak to a founder directly?", a: "Yes. Consultations are with the founders, and they stay involved in strategy and key reviews throughout an engagement." },
-      { q: "Where can I learn more about Khyati and Kartik?", a: "Both share their work on LinkedIn; you'll find links to their profiles on this page." },
-      { q: "Who else works on my account?", a: "Depending on the scope, specialists in design, content, video, development and ads join the project, with the founders guiding direction and quality." },
+      { q: "How can I connect with Jatin Gupta?", a: "Connect with him on [LinkedIn](https://www.linkedin.com/in/jatinonline/), or call or WhatsApp SmartWebCare on {{PHONE}}." },
+      { q: "Who will I speak to when I get in touch?", a: "The SmartWebCare team that would work on your project. For bigger engagements, strategy is shaped with Jatin's direction." },
+      { q: "Who else works on my account?", a: "Depending on the scope, specialists in design, content, video, development and ads join the project." },
     ],
   },
   {
@@ -260,11 +256,11 @@ export const COMPANY_PAGES: CompanyPage[] = [
         heading: "Six reasons clients pick us",
         carousel: true,
         items: [
-          { icon: "rocket", title: "Built 100+ brands from scratch", body: "Experience across skincare, coffee, coaching, creators, FMCG and B2B means fewer beginner mistakes on your budget." },
+          { icon: "rocket", title: "Award-recognised founder", body: "Jatin Gupta's experience across startups, marketing, PR and IT shapes every plan we make." },
           { icon: "message", title: "WhatsApp-first", body: "Fast, real and always reachable. No waiting days for an email reply." },
           { icon: "sparkles", title: "Strategy + soul", body: "Plans grounded in your business goals, executed with craft and personality." },
           { icon: "layers", title: "One team, every channel", body: "Brand, content, video, websites, search, ads and AI under one roof, so nothing gets lost between agencies." },
-          { icon: "users", title: "Founder-led", body: "The founders lead discovery and strategy and stay involved in quality." },
+          { icon: "users", title: "Founder-led", body: "Founded and led by Jatin Gupta, with strategy set at the top and quality checked throughout." },
           { icon: "target", title: "Crisp execution", body: "Clear scopes, clear approvals and work delivered when promised." },
         ],
       },
@@ -295,7 +291,7 @@ export const COMPANY_PAGES: CompanyPage[] = [
         type: "text",
         heading: "Compare your options",
         paragraphs: [
-          "Weighing an agency against a freelancer or an in-house hire? Our comparisons lay out the trade-offs: [agency vs freelancer](/compare/agency-vs-freelancer) and [AI vs human marketing](/compare/ai-vs-human-marketing). Or read what clients say on [Testimonials](/clients).",
+          "Weighing an agency against a freelancer or an in-house hire? Our comparisons lay out the trade-offs: [agency vs freelancer](/compare/agency-vs-freelancer) and [AI vs human marketing](/compare/ai-vs-human-marketing). Or see the recognition behind the team on [Achievements](/clients).",
         ],
       },
     ],
@@ -312,12 +308,12 @@ export const COMPANY_PAGES: CompanyPage[] = [
     slug: "working-with-us",
     navLabel: "Working with us",
     blurb: "What it's like to be a SmartWebCare client, week to week.",
-    eyebrow: "Testimonials · Working with us",
+    eyebrow: "Achievements · Working with us",
     title: "What it's like to work with us.",
     metaTitle: "Working With SmartWebCare — The Client View",
     metaDescription:
       "What to expect as a SmartWebCare client: onboarding, the first month, communication on WhatsApp, approvals, reporting and how we handle feedback and changes.",
-    lead: "Clients mention the same things again and again: we're easy to reach, we listen, and the work feels like theirs. Here's how that experience is designed.",
+    lead: "We want clients to say three things: we're easy to reach, we listen, and the work feels like theirs. Here's how that experience is designed.",
     blocks: [
       {
         type: "steps",
@@ -343,14 +339,14 @@ export const COMPANY_PAGES: CompanyPage[] = [
         type: "text",
         heading: "Hear it from clients",
         paragraphs: [
-          "The best evidence is what clients say in their own words. Read their stories on [Testimonials](/clients), and see how we report progress on [how we measure results](/clients/how-we-measure-results).",
+          "See the recognition behind the team on [Achievements](/clients), and how we report progress on [how we measure results](/clients/how-we-measure-results).",
         ],
       },
     ],
     faqs: [
       { q: "How many revisions are included?", a: "Revision rounds are set out in each proposal so expectations are clear before work begins." },
       { q: "Can I change priorities mid-month?", a: "Yes, within the agreed scope. Tell us on WhatsApp and we'll re-plan; bigger changes are discussed openly first." },
-      { q: "Who do I contact with a problem?", a: "The same team you work with every day, and the founders are always one message away for anything serious." },
+      { q: "Who do I contact with a problem?", a: "The same team you work with every day, and senior people are always one message away for anything serious." },
     ],
   },
   {
@@ -358,7 +354,7 @@ export const COMPANY_PAGES: CompanyPage[] = [
     slug: "how-we-measure-results",
     navLabel: "How we measure results",
     blurb: "The metrics we report — and the vanity numbers we don't chase.",
-    eyebrow: "Testimonials · Measuring results",
+    eyebrow: "Achievements · Measuring results",
     title: "How we measure results.",
     metaTitle: "How We Measure Marketing Results",
     metaDescription:
@@ -466,7 +462,7 @@ export const COMPANY_PAGES: CompanyPage[] = [
           { icon: "message", title: "WhatsApp", body: "The fastest way to reach us for a quick question or to start a conversation." },
           { icon: "phone", title: "Phone", body: "Prefer to talk? Call us — the number is in the header and footer of every page." },
           { icon: "mail", title: "Enquiry form", body: "Best for detailed briefs. Your message goes straight to the team. Try the [project brief guide](/contact/project-brief)." },
-          { icon: "calendar", title: "Book a call", body: "Pick a time for a free 30-minute consultation with the founders. [Book now](/book-consultation)." },
+          { icon: "calendar", title: "Book a call", body: "Pick a time for a free 30-minute consultation with our team. [Book now](/book-consultation)." },
         ],
       },
       {
@@ -487,7 +483,7 @@ export const COMPANY_PAGES: CompanyPage[] = [
       { q: "What happens to the details I send?", a: "We use them only to reply to your enquiry and follow up on it. You can ask us to delete them at any time — see the [privacy policy](/privacy-policy)." },
     ],
   },
-];
+]);
 
 export const getCompanyPage = (section: CompanyPage["section"], slug: string) =>
   COMPANY_PAGES.find((p) => p.section === section && p.slug === slug);

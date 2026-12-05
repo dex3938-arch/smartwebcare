@@ -1,4 +1,4 @@
-import { Plus } from "lucide-react";
+import { Plus } from "@/components/ui/icons";
 import { RichText } from "@/components/content/rich-text";
 import { cn } from "@/lib/utils";
 

@@ -1,5 +1,5 @@
-import Link from "next/link";
-import { ChevronRight } from "lucide-react";
+import Link from "@/components/ui/intent-link";
+import { ChevronRight } from "@/components/ui/icons";
 import { JsonLd } from "./json-ld";
 import { breadcrumbSchema } from "@/lib/schema";
 import { cn } from "@/lib/utils";

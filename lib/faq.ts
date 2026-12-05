@@ -16,7 +16,7 @@ export const FAQ_CATEGORIES: FaqCategory[] = withContacts([
       {
         question: "Who is SmartWebCare?",
         answer:
-          "SmartWebCare is a full-service branding & marketing agency founded by Khyati Arora and Kartik Sahni, on a mission to turn ideas into iconic brands. We build brands from scratch, scale them with strategy and grow them with purpose — from personal branding and social media to performance marketing, design, websites and AI automation. You can see everything we offer on our [services page](/services).",
+          "SmartWebCare is a full-service branding & marketing agency founded by Jatin Gupta, on a mission to turn ideas into iconic brands. We build brands from scratch, scale them with strategy and grow them with purpose — from personal branding and social media to performance marketing, design, websites and AI automation. You can see everything we offer on our [services page](/services).",
       },
       {
         question: "Where are you based, and do you work with clients outside India?",

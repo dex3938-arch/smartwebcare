@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/ui/intent-link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
@@ -40,7 +40,7 @@ import {
   X,
   Youtube,
   type LucideIcon,
-} from "lucide-react";
+} from "@/components/ui/icons";
 import { PRIMARY_NAV, SITE, telHref, type NavItem } from "@/lib/site";
 import { whatsappHref } from "@/lib/whatsapp";
 import { Wordmark } from "@/components/brand/logo";
@@ -225,7 +225,7 @@ export function SiteHeader({ serviceGroups }: { serviceGroups: ServiceNavGroup[]
         className={cn(
           "fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,box-shadow] duration-300",
           scrolled || open
-            ? "border-b border-white/70 bg-white/95 shadow-[0_8px_30px_-18px_rgba(8,27,58,0.35)] backdrop-blur-xl backdrop-saturate-150 lg:bg-white/75"
+            ? "border-b border-white/70 bg-white shadow-[0_8px_30px_-18px_rgba(8,27,58,0.35)] lg:bg-white/75 lg:backdrop-blur-xl lg:backdrop-saturate-150"
             : "border-b border-transparent"
         )}
       >
@@ -282,7 +282,7 @@ export function SiteHeader({ serviceGroups }: { serviceGroups: ServiceNavGroup[]
                         isOpen ? "visible translate-y-0 opacity-100" : "invisible -translate-y-2 opacity-0"
                       )}
                     >
-                      <div data-lenis-prevent className="container-wide grid max-h-[calc(100vh-76px)] gap-10 overflow-y-auto py-9 xl:grid-cols-[0.62fr_2.38fr]">
+                      <div className="container-wide grid max-h-[calc(100vh-76px)] gap-10 overflow-y-auto py-9 xl:grid-cols-[0.62fr_2.38fr]">
                         <div className="hidden flex-col justify-between xl:flex">
                           <div>
                             <p className="eyebrow">Our Services · {totalServices}</p>
@@ -290,7 +290,7 @@ export function SiteHeader({ serviceGroups }: { serviceGroups: ServiceNavGroup[]
                               Let&rsquo;s <em className="text-gradient italic">Grow</em> Your Brand
                             </p>
                             <p className="mt-4 max-w-xs text-sm leading-relaxed text-ink-muted">
-                              From raw ideas to ripe identities - we help brands grow juicy and unforgettable, right from scratch to scale.
+                              Websites, AI, branding and marketing under one roof — from your first idea to steady growth.
                             </p>
                           </div>
                           <div className="mt-8 flex flex-col items-start gap-3">
@@ -416,7 +416,7 @@ export function SiteHeader({ serviceGroups }: { serviceGroups: ServiceNavGroup[]
           block for fixed descendants and collapse this overlay once scrolled. */}
       <div
         id="mobile-menu"
-        data-lenis-prevent
+       
         className={cn(
           "fixed inset-0 top-[76px] z-40 overflow-y-auto bg-white transition-[opacity,visibility] duration-200 lg:hidden",
           mobileOpen ? "visible opacity-100" : "invisible opacity-0"

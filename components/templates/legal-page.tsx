@@ -26,7 +26,7 @@ export function LegalPage({ page }: { page: Legal }) {
         </div>
         <div className="mt-14 grid gap-12 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-16">
           <aside className="hidden lg:block">
-            <div data-lenis-prevent className="sticky top-28 max-h-[calc(100vh-8rem)] overflow-y-auto">
+            <div className="sticky top-28 max-h-[calc(100vh-8rem)] overflow-y-auto">
               <Toc items={page.sections.map((s) => ({ id: s.id, label: s.heading }))} />
             </div>
           </aside>

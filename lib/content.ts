@@ -176,8 +176,16 @@ export function stripStaleYear(title: string) {
 }
 
 /** Same team, new name: the source copy says "Social Guava" — the site is SmartWebCare. */
-export function rebrand(text: string) {
-  return text.replace(/\bSocial\s?Guava\b/gi, "SmartWebCare");
+export /** Drop sentences that carry unverified client numbers ("100+ clients", "100M+ views", "95%"). */
+const CLAIM = /\b(?:\d{2,3}\+|100M\+|\d{2,3}M\+ views|95%)/;
+function stripClaims(text: string) {
+  if (!CLAIM.test(text)) return text;
+  const kept = text.split(/(?<=[.!?])\s+/).filter((sentence) => !CLAIM.test(sentence));
+  return kept.join(" ");
+}
+
+function rebrand(text: string) {
+  return stripClaims(text.replace(/\bSocial\s?Guava\b/gi, "SmartWebCare"));
 }
 function rebrandDeep<T>(value: T): T {
   if (typeof value === "string") return rebrand(value) as T;

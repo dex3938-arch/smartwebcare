@@ -1,5 +1,5 @@
 import * as React from "react";
-import Link from "next/link";
+import Link from "@/components/ui/intent-link";
 import { cn } from "@/lib/utils";
 
 type Variant = "primary" | "accent" | "secondary" | "ghost" | "inverse" | "link";
@@ -20,7 +20,7 @@ const variants: Record<Variant, string> = {
     "bg-[var(--color-accent)] text-white hover:bg-[var(--color-accent-deep)] hover:shadow-[0_14px_36px_-12px_rgba(37,99,235,0.75),0_0_0_4px_rgba(103,232,249,0.18)] active:scale-[0.98] shadow-[0_10px_30px_-12px_rgba(37,99,235,0.65)]",
   secondary:
     // Glass outline — adapts to white, tint and navy scopes via tokens.
-    "bg-[var(--color-glass)] text-[var(--color-heading)] border border-[var(--color-border-strong)] backdrop-blur hover:border-[var(--color-accent)] hover:bg-[var(--color-surface)] active:scale-[0.98]",
+    "bg-[var(--color-glass)] text-[var(--color-heading)] border border-[var(--color-border-strong)] hover:border-[var(--color-accent)] hover:bg-[var(--color-surface)] active:scale-[0.98]",
   ghost:
     "bg-transparent text-[var(--color-heading)] hover:bg-[var(--color-surface-muted)] active:scale-[0.98]",
   // For navy / blue bands: white pill, navy text (17:1).

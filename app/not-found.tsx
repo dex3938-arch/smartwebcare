@@ -1,6 +1,6 @@
-import Link from "next/link";
+import Link from "@/components/ui/intent-link";
 import type { Metadata } from "next";
-import { ArrowRight, BookOpen, Briefcase, CalendarDays, Home, Mail, MessageCircle, Phone, Sparkles, Users } from "lucide-react";
+import { ArrowRight, BookOpen, Briefcase, CalendarDays, Home, Mail, MessageCircle, Phone, Sparkles, Users } from "@/components/ui/icons";
 import { EnquiryForm } from "@/components/contact/enquiry-form";
 import { Button } from "@/components/ui/button";
 import { TrackedLink } from "@/components/ui/tracked-link";
@@ -38,7 +38,7 @@ export default function NotFound() {
         <div className="lg:col-span-5">
           <p className="eyebrow">Page not found</p>
           <h1 id="nf-title" className="mt-6 text-[length:var(--text-h1)] leading-[1] text-ink">
-            This one hasn&rsquo;t <em className="text-gradient italic">ripened</em> yet.
+            This page <em className="text-gradient italic">isn&rsquo;t here</em>.
           </h1>
           <p className="mt-6 max-w-md text-[length:var(--text-lead)] leading-relaxed text-ink-soft">
             The page you&rsquo;re looking for doesn&rsquo;t exist or has moved. Tell us what you need and we&rsquo;ll point you the right way — or jump straight to a popular page.

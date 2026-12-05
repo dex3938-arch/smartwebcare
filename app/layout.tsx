@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { Newsreader, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { SITE } from "@/lib/site";
-import { SmoothScroll } from "@/components/providers/smooth-scroll";
 import { MotionProvider } from "@/components/motion/motion-provider";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
@@ -68,11 +67,9 @@ export default function RootLayout({
           Skip to content
         </a>
         <MotionProvider>
-          <SmoothScroll>
-            <SiteHeader serviceGroups={serviceGroups} />
-            <main id="main">{children}</main>
-            <SiteFooter />
-          </SmoothScroll>
+          <SiteHeader serviceGroups={serviceGroups} />
+          <main id="main">{children}</main>
+          <SiteFooter />
           <ContactDock />
         </MotionProvider>
         <Analytics />

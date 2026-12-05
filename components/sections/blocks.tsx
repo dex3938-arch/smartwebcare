@@ -1,5 +1,5 @@
-import Link from "next/link";
-import { ArrowUpRight, Check } from "lucide-react";
+import Link from "@/components/ui/intent-link";
+import { ArrowUpRight, Check } from "@/components/ui/icons";
 import { Reveal } from "@/components/motion/reveal";
 import { cn } from "@/lib/utils";
 

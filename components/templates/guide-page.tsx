@@ -1,4 +1,4 @@
-import { AlertTriangle, ArrowRight, Check, Clock, Info, ListChecks, RefreshCw } from "lucide-react";
+import { AlertTriangle, ArrowRight, Check, Clock, Info, ListChecks, RefreshCw } from "@/components/ui/icons";
 import { Button } from "@/components/ui/button";
 import { FaqList } from "@/components/ui/faq-list";
 import { PageHero } from "@/components/sections/page-hero";
@@ -178,7 +178,7 @@ export function GuideArticle({ guide: g }: { guide: Guide }) {
       <div id="contents" className="container-wide mt-16 scroll-mt-24 md:mt-24">
         <div className="grid gap-12 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-16 xl:grid-cols-[17rem_minmax(0,1fr)]">
           <aside className="hidden lg:block">
-            <div data-lenis-prevent className="sticky top-28 max-h-[calc(100vh-8rem)] overflow-y-auto pb-6">
+            <div className="sticky top-28 max-h-[calc(100vh-8rem)] overflow-y-auto pb-6">
               <Toc items={toc} />
               <div className="glass mt-8 rounded-2xl p-5">
                 <p className="font-sans text-[0.95rem] font-bold text-[var(--color-heading)]">{isService ? "Want this done for you?" : "Need a hand?"}</p>

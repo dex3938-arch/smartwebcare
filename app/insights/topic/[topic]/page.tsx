@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/ui/intent-link";
 import { notFound } from "next/navigation";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "@/components/ui/icons";
 import { PageHero } from "@/components/sections/page-hero";
 import { Section } from "@/components/sections/blocks";
 import { CtaBand } from "@/components/sections/cta-band";

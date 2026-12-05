@@ -1,4 +1,4 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowRight } from "@/components/ui/icons";
 import { Button } from "@/components/ui/button";
 import { FaqList } from "@/components/ui/faq-list";
 import { PageHero } from "@/components/sections/page-hero";

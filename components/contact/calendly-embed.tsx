@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { CalendarDays, ArrowUpRight } from "lucide-react";
+import { CalendarDays, ArrowUpRight } from "@/components/ui/icons";
 import { Button } from "@/components/ui/button";
 import { SITE } from "@/lib/site";
 
@@ -34,7 +34,7 @@ export function CalendlyEmbed() {
       <div>
         <p className="font-serif text-[2rem] leading-tight text-ink">Pick a time that works for you.</p>
         <p className="mt-3 max-w-md leading-relaxed text-ink-muted">
-          30 minutes with the founders over video. Loads Calendly&rsquo;s scheduler on this page.
+          30 minutes with our team over video. Loads Calendly&rsquo;s scheduler on this page.
         </p>
       </div>
       <div className="flex flex-col gap-3 sm:flex-row">

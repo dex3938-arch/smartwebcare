@@ -1,5 +1,5 @@
-import Link from "next/link";
-import { BookOpen, LayoutGrid, Route, Sparkles } from "lucide-react";
+import Link from "@/components/ui/intent-link";
+import { BookOpen, LayoutGrid, Route, Sparkles } from "@/components/ui/icons";
 import { SUBPAGE_KINDS, getSubpages, type SubpageKind } from "@/lib/subpages";
 import { cn } from "@/lib/utils";
 

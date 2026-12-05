@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, Phone } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Phone } from "@/components/ui/icons";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/motion/reveal";
 import { NetworkField } from "@/components/art/network-field";

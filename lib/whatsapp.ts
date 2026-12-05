@@ -2,14 +2,13 @@ import { SITE } from "./site";
 
 /*
   One-touch WhatsApp.
-  - If NEXT_PUBLIC_WHATSAPP_NUMBER is set (country code + digits, e.g. 9198XXXXXXXX),
-    links use the standard click-to-chat format https://wa.me/<digits>?text=<message>.
-  - Otherwise we fall back to the team's existing wa.link shortlink, which works but
-    cannot carry a prefilled message. We never invent a number.
+  - Links use the click-to-chat format https://wa.me/<digits>?text=<message>, with the
+    number from NEXT_PUBLIC_WHATSAPP_NUMBER (country code + digits), defaulting to the
+    business's own WhatsApp number.
   Opening WhatsApp does NOT mean a message was sent — UI copy must say so.
 */
 
-export const WHATSAPP_NUMBER = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "").replace(/\D/g, "");
+export const WHATSAPP_NUMBER = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.trim() || "919779068220").replace(/\D/g, "");
 
 /** True when links can carry a prefilled message (a wa.me number is configured). */
 export const CAN_PREFILL = WHATSAPP_NUMBER.length >= 8;

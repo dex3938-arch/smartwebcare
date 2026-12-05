@@ -2,7 +2,7 @@ import { existsSync } from "node:fs";
 import { ExploreCarousel } from "@/components/sections/explore-carousel";
 import path from "node:path";
 import Image from "next/image";
-import { Heart, MessageCircle, Rocket, Sparkles, Target, Users, type LucideIcon } from "lucide-react";
+import { Heart, MessageCircle, Rocket, Sparkles, Target, Users, type LucideIcon } from "@/components/ui/icons";
 import { WaveSeam } from "@/components/sections/wave-seam";
 import { Breadcrumbs } from "@/components/seo/breadcrumbs";
 import { FounderCard } from "@/components/people/founder-card";
@@ -14,13 +14,14 @@ import { CtaBand } from "@/components/sections/cta-band";
 import { NetworkField } from "@/components/art/network-field";
 import { SwcMark } from "@/components/brand/logo";
 import { ABOUT, PROMISES, STATS, WHY } from "@/lib/home";
-import { PEOPLE } from "@/lib/people";
+import { FOUNDER } from "@/lib/people";
+import { AchievementCard } from "@/components/people/achievement-card";
 import { buildMetadata } from "@/lib/metadata";
 
 export const metadata = buildMetadata({
-  title: "About — The Founders & Philosophy Behind SmartWebCare",
+  title: "About — The Founder & Philosophy Behind SmartWebCare",
   description:
-    "SmartWebCare is a full-service branding & marketing agency founded by Khyati Arora and Kartik Sahni, on a mission to turn ideas into iconic brands.",
+    "SmartWebCare is a full-service branding, marketing and AI agency founded by Jatin Gupta, on a mission to turn ideas into iconic brands.",
   path: "/about",
   eyebrow: "About",
 });
@@ -115,14 +116,13 @@ export default function AboutPage() {
       <WaveSeam from="tint" to="white" />
 
       <section className="container-wide py-20 md:py-28" aria-labelledby="founders-title">
-        <p className="eyebrow mb-5">The founders</p>
+        <p className="eyebrow mb-5">The founder</p>
         <h2 id="founders-title" className="max-w-3xl text-[length:var(--text-h2)]">
-          The founders of this <em className="text-gradient italic">juicy</em> mess.
+          The founder behind <em className="text-gradient italic">SmartWebCare</em>.
         </h2>
         <div className="mt-14 grid gap-12 md:grid-cols-2 md:gap-8">
-          {PEOPLE.map((p, i) => (
-            <FounderCard key={p.name} person={p} id={`about-founder-${i}`} className={i === 1 ? "md:mt-20" : undefined} />
-          ))}
+          <FounderCard person={FOUNDER} id="about-founder-0" />
+          <AchievementCard className="md:mt-20" />
         </div>
       </section>
 

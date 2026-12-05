@@ -490,7 +490,7 @@ export const LEGAL_PAGES: Record<LegalPage["slug"], LegalPage> = withContacts({
 
 /** Items the business owner / a lawyer must confirm before relying on these pages. Shown only in internal docs, never on the site. */
 export const LEGAL_TO_CONFIRM: string[] = [
-  "Registered legal entity name, entity type and registered address for SmartWebCare (and whether SmartWebCare is a trading name of the SocialGuava business), so the operator can be named on all four pages.",
+  "Registered legal entity name, entity type and registered address for SmartWebCare, so the operator can be named on all four pages.",
   "Governing law and jurisdiction: confirm \"These terms are governed by the laws of India, and courts at New Delhi have jurisdiction\" (terms-and-conditions).",
   "Grievance officer name, designation and contact details for privacy complaints under the DPDP Act, 2023, and whether a dedicated privacy email should replace {{EMAIL}} on the legal pages.",
   "Confirm standard refund/cancellation terms used in proposals",

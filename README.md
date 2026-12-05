@@ -74,7 +74,7 @@ Simplest alternative: extract into a fresh folder, copy your `.env.local` across
 | 404 page | `app/not-found.tsx` |
 | Redirects | `next.config.ts` (`redirects`), `middleware.ts` (lowercase) |
 | Home page copy, stats, process, testimonials | `lib/home.ts` |
-| Founders (photos + bios) | `lib/people.ts` |
+| Founder (Jatin Gupta: photo, bio, LinkedIn) + achievements card | `lib/people.ts`, photos in `public/assets/people/` |
 | Services (all 29) + categories | `data/services.json` (copy) · `lib/content.ts` (rebrand + categories) |
 | SEO / AEO / GEO / sitemap / robots guides | `lib/guides/*.ts` |
 | FAQ page | `lib/faq.ts` |
@@ -88,6 +88,8 @@ Simplest alternative: extract into a fresh folder, copy your `.env.local` across
 | Carousel, scroll timeline, reading progress | `components/motion/carousel.tsx`, `step-timeline.tsx`, `reading-progress.tsx` |
 | 3D scenes (orbit, pipeline, constellation) | `components/three/scenes.tsx` (loaded by `scene-3d.tsx`, desktop only) |
 | Round 3D card carousel (auto-turns, stops on hover) | `components/motion/ring-carousel.tsx` |
+| Icons (one cached sprite) | `scripts/build-icons.mjs` → `public/icons.svg` + `components/ui/icons.tsx` — add a lucide name to the list and re-run `node scripts/build-icons.mjs` |
+| Links (prefetch on hover/touch, not on sight) | `components/ui/intent-link.tsx` — import `Link` from here, not `next/link` |
 | Footer location maps (India map + world flight lines) | `components/layout/location-maps.tsx`; cities/pins: `scripts/build-maps.py` → `lib/map-points.ts` |
 | Colours, glass, animations | `app/globals.css` |
 | Logo files | `public/brand/` (see `docs/ASSET-MANIFEST.md`) |
@@ -114,6 +116,15 @@ It checks structure, word counts, meta title/description length, banned phrases,
 - **SEO:** unique title, description, canonical, OG/Twitter image per page (`buildMetadata`), JSON-LD (Organization, WebSite, BreadcrumbList, Service, Article, FAQPage, CollectionPage — only where the content is visible), `/sitemap.xml` = sitemap index → `/sitemaps/pages.xml`, `services.xml`, `insights.xml`, `resources.xml`, `locations.xml`, `app/robots.ts` (AI/answer-engine crawlers allowed on purpose), dynamic OG images (`/og`).
 - **Brand light:** "SmartWebCare" shine sweep every 3 s; SWC emblem light sweep + circuit-node pulses; static under `prefers-reduced-motion`.
 - **Enquiries:** form saved to Supabase (with WhatsApp / email / call fallbacks), Call + WhatsApp on every page (header, phone bottom bar, desktop floating buttons, CTA bands, contact and 404 pages). Conversion events (`contact_cta_click`, `contact_form_started/submitted/failed`, `whatsapp_click`, `phone_click`, `email_click`, `service_page_view`) go to GTM's dataLayer once analytics is configured; message contents are never sent.
+
+## Performance notes
+
+- Native scrolling (no smooth-scroll library) so the page reacts instantly to the wheel and touch.
+- Links prefetch a page only when the visitor hovers, focuses or touches them — no burst of 40+ background requests from menus and the footer.
+- Icons come from one cached sprite (`/icons.svg`) instead of being repeated inline on every page.
+- Glass cards blur only on desktop; phones get a solid tint (blur repaints on every scroll frame).
+- The footer and lower home sections use `content-visibility: auto`, so they cost nothing until they come near the screen.
+- The 3D scenes load only on capable desktops, after the page is idle, and pause off-screen.
 
 ## 8. Release checklist
 

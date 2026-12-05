@@ -1,7 +1,7 @@
 "use client";
 
 import { Children, useCallback, useEffect, useId, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
+import { ChevronLeft, ChevronRight, Pause, Play } from "@/components/ui/icons";
 import { cn } from "@/lib/utils";
 
 /*

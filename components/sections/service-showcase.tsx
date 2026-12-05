@@ -1,9 +1,9 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/ui/intent-link";
 import { useState } from "react";
 import { m, useReducedMotion } from "motion/react";
-import { ArrowUpRight, Check } from "lucide-react";
+import { ArrowUpRight, Check } from "@/components/ui/icons";
 import { NetworkField } from "@/components/art/network-field";
 import { cn } from "@/lib/utils";
 

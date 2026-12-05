@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Copy } from "lucide-react";
+import { Check, Copy } from "@/components/ui/icons";
 
 /** Dark code panel with a language label and a copy button. */
 export function CodeBlock({ code, lang, caption }: { code: string; lang: string; caption?: string }) {

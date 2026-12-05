@@ -1,5 +1,5 @@
-import Link from "next/link";
-import { Clock, Facebook, Instagram, Linkedin, Mail, MapPin, MessageCircle, Phone, Twitter } from "lucide-react";
+import Link from "@/components/ui/intent-link";
+import { Clock, Facebook, Instagram, Linkedin, Mail, MapPin, MessageCircle, Phone, Twitter } from "@/components/ui/icons";
 import { FOOTER_NAV, SITE, telHref } from "@/lib/site";
 import { LocationMaps } from "@/components/layout/location-maps";
 import { WHATSAPP_DISPLAY, whatsappHref } from "@/lib/whatsapp";
@@ -36,7 +36,7 @@ export function SiteFooter() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative">
+    <footer className="cv-auto relative">
       <WaveSeam from="white" to="navy" />
       <div className="navy relative overflow-hidden">
         <div aria-hidden className="grid-bg pointer-events-none absolute inset-0 opacity-60" />
@@ -49,8 +49,7 @@ export function SiteFooter() {
                 <Wordmark invert />
               </Link>
               <p className="mt-5 text-[0.97rem] leading-relaxed text-ink-muted">
-                Brewed in strategy, packed with purpose, and served fresh — just like SmartWebCare
-                should be.
+                AI, software and marketing for growing businesses — founded by Jatin Gupta.
               </p>
 
               <ul className="mt-7 space-y-2.5 text-[0.94rem]">

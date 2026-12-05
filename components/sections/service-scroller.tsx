@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/ui/intent-link";
 import { useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
@@ -22,7 +22,7 @@ import {
   Workflow,
   Wrench,
   type LucideIcon,
-} from "lucide-react";
+} from "@/components/ui/icons";
 import { NetworkField } from "@/components/art/network-field";
 import { cn } from "@/lib/utils";
 

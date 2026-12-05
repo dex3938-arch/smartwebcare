@@ -32,6 +32,7 @@
 
   /* Glass */
   --color-glass: rgb(255 255 255 / 0.68);
+  --color-glass-solid: rgb(255 255 255 / 0.9);
   --color-glass-border: rgb(255 255 255 / 0.8);
 
   /* Utility */
@@ -102,12 +103,30 @@
   --color-cyan-text: #67e8f9;
   --color-focus: #67e8f9;
   --color-glass: rgb(13 37 80 / 0.55);
+  --color-glass-solid: rgb(13 37 80 / 0.88);
   --color-glass-border: rgb(255 255 255 / 0.12);
   background-color: var(--color-background);
   color: var(--color-ink);
 }
 
 @layer base {
+  /* Native scrolling (instant on wheel/touch); in-page anchor links glide. */
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  /* Sprite icons (components/ui/icons.tsx) — utilities like fill-* / stroke-[3] still win. */
+  .i {
+    display: inline-block;
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vertical-align: middle;
+  }
   :root {
     color-scheme: light;
   }
@@ -177,6 +196,12 @@
 }
 
 @layer components {
+  /* Below-the-fold sections skip layout, paint and animation work until they come near the
+     screen (content stays in the DOM for search engines, find-in-page and screen readers). */
+  .cv-auto {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 900px;
+  }
   .container-wide {
     --gutter: clamp(1rem, 4vw, 2.75rem);
     width: 100%;
@@ -239,17 +264,20 @@
     background: linear-gradient(to right, transparent, var(--color-border-strong), transparent);
   }
 
-  /* Blur-glass surface (selective). Solid fallback where backdrop-filter is unsupported. */
+  /* Glass surface. Phones and touch screens get a solid-tinted card (no backdrop blur:
+     blurring dozens of cards repaints on every scroll frame). Desktop keeps the blur. */
   .glass {
-    background: var(--color-glass);
+    background: var(--color-glass-solid);
     border: 1px solid var(--color-glass-border);
     box-shadow: var(--shadow-soft);
-    -webkit-backdrop-filter: blur(16px) saturate(150%);
-    backdrop-filter: blur(16px) saturate(150%);
   }
-  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-    .glass {
-      background: var(--color-surface);
+  @media (min-width: 1024px) and (hover: hover) {
+    @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+      .glass {
+        background: var(--color-glass);
+        -webkit-backdrop-filter: blur(12px) saturate(140%);
+        backdrop-filter: blur(12px) saturate(140%);
+      }
     }
   }
 

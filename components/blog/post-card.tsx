@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/intent-link";
 import type { BlogPost } from "@/lib/blog";
 import { NetworkField } from "@/components/art/network-field";
 import { formatDate } from "@/lib/utils";

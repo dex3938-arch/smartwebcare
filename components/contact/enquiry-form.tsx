@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import Link from "next/link";
-import { ArrowRight, CheckCircle2, Mail, MessageCircle, Phone, RotateCcw } from "lucide-react";
+import Link from "@/components/ui/intent-link";
+import { ArrowRight, CheckCircle2, Mail, MessageCircle, Phone, RotateCcw } from "@/components/ui/icons";
 import { Button } from "@/components/ui/button";
 import {
   EMPTY_ENQUIRY,

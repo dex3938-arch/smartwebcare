@@ -11,7 +11,7 @@ export const revalidate = 600;
 export const metadata = buildMetadata({
   title: "Journal — Branding & Marketing Insights",
   description:
-    "Fresh insights on social media marketing, branding, AI and digital strategy from SmartWebCare — trends and tips to help your brand grow juicy and unforgettable.",
+    "Fresh insights on social media marketing, branding, AI and digital strategy from SmartWebCare — trends and tips to help your brand grow.",
   path: "/blog",
   eyebrow: "The Journal",
 });
@@ -26,7 +26,7 @@ export default async function BlogIndex() {
         crumbs={[{ name: "Journal", href: "/blog" }]}
         eyebrow="The journal"
         title="Fresh thinking on brand, social and growth."
-        lead="Insights on social media marketing, branding, and digital strategy — the latest trends and tips to help your brand grow juicy and unforgettable."
+        lead="Insights on social media marketing, branding, and digital strategy — the latest trends and tips to help your brand grow."
       />
 
       {posts.length === 0 ? (

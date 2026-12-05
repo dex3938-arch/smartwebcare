@@ -1,4 +1,5 @@
 import { SITE } from "./site";
+import { FOUNDER } from "./people";
 import { stripMarkup } from "./markup";
 
 /** Organization structured data. Only real, verifiable facts. */
@@ -23,10 +24,13 @@ export function organizationSchema() {
       },
     ],
     sameAs: Object.values(SITE.socials).filter(Boolean),
-    founder: [
-      { "@type": "Person", name: "Khyati Arora", sameAs: "https://www.linkedin.com/in/khyati-arora/" },
-      { "@type": "Person", name: "Kartik Sahni", sameAs: "https://www.linkedin.com/in/kartik-sahni-5674991ab/" },
-    ],
+    founder: {
+      "@type": "Person",
+      name: FOUNDER.name,
+      jobTitle: FOUNDER.role,
+      image: `${SITE.url}${FOUNDER.photoUrl}`,
+      sameAs: [FOUNDER.linkedin],
+    },
   };
 }
 

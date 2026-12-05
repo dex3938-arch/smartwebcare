@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowUpRight, Camera } from "lucide-react";
+import { ArrowUpRight, Camera } from "@/components/ui/icons";
 import { SwcMark } from "@/components/brand/logo";
 import { Tilt } from "@/components/motion/tilt";
 import type { Person } from "@/lib/people";

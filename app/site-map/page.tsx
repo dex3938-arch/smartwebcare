@@ -1,5 +1,5 @@
-import Link from "next/link";
-import { FileCode2 } from "lucide-react";
+import Link from "@/components/ui/intent-link";
+import { FileCode2 } from "@/components/ui/icons";
 import { PageHero } from "@/components/sections/page-hero";
 import { Reveal } from "@/components/motion/reveal";
 import { SITEMAP_GROUPS, type SitemapEntry } from "@/lib/sitemap-data";

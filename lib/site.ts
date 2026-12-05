@@ -13,7 +13,7 @@ export const SITE = {
   legalName: env(process.env.NEXT_PUBLIC_LEGAL_NAME, "SmartWebCare"),
   tagline: "Branding & Marketing Agency",
   description:
-    "SmartWebCare is a branding and marketing agency that builds brands from scratch, scales them with strategy, and grows them with purpose — from raw ideas to ripe identities.",
+    "SmartWebCare is an AI, software and marketing agency founded by Jatin Gupta, helping businesses build, launch and grow — websites, AI tools, branding, PR and growth.",
   /** Resolved in next.config.ts (your env value → Vercel production domain → smartwebcare.com). */
   url: env(process.env.NEXT_PUBLIC_SITE_URL, "https://smartwebcare.com").replace(/\/$/, ""),
   locale: "en",
@@ -23,23 +23,24 @@ export const SITE = {
   address: env(process.env.NEXT_PUBLIC_CONTACT_ADDRESS),
   /** Opening hours (optional), e.g. "Mon–Sat, 10am–7pm IST". */
   hours: env(process.env.NEXT_PUBLIC_BUSINESS_HOURS),
-  email: env(process.env.NEXT_PUBLIC_CONTACT_EMAIL, "hello@socialguava.com"),
+  email: env(process.env.NEXT_PUBLIC_CONTACT_EMAIL, "info@smartwebcare.com"),
   /** Phone number as displayed; call links use its digits. */
-  phone: env(process.env.NEXT_PUBLIC_CONTACT_PHONE, "+91 8065376767"),
+  phone: env(process.env.NEXT_PUBLIC_CONTACT_PHONE, "+91 97790-68220"),
   /** WhatsApp chat link, used when NEXT_PUBLIC_WHATSAPP_NUMBER is not set. */
-  whatsapp: env(process.env.NEXT_PUBLIC_WHATSAPP_URL, "https://wa.link/0tfoce"),
-  calendly: env(process.env.NEXT_PUBLIC_CALENDLY_URL, "https://calendly.com/grow-socialguava/30min"),
+  whatsapp: env(process.env.NEXT_PUBLIC_WHATSAPP_URL, "https://wa.me/919779068220"),
+  /** Booking calendar. Empty = the booking page shows the enquiry form instead. */
+  calendly: env(process.env.NEXT_PUBLIC_CALENDLY_URL),
   consultationValue: Number(env(process.env.NEXT_PUBLIC_CONSULTATION_VALUE, "175")) || 175,
-  /** Social profiles (set one to an empty value in Vercel to hide it). */
+  /** Company social profiles — each is hidden until its URL is set in the environment. */
   socials: {
-    instagram: process.env.NEXT_PUBLIC_INSTAGRAM_URL ?? "https://www.instagram.com/socialguava",
-    linkedin: process.env.NEXT_PUBLIC_LINKEDIN_URL ?? "https://www.linkedin.com/company/socialguava/",
-    facebook: process.env.NEXT_PUBLIC_FACEBOOK_URL ?? "https://www.facebook.com/socialguava",
-    x: process.env.NEXT_PUBLIC_X_URL ?? "https://twitter.com/socialguava",
+    instagram: env(process.env.NEXT_PUBLIC_INSTAGRAM_URL),
+    linkedin: env(process.env.NEXT_PUBLIC_LINKEDIN_URL),
+    facebook: env(process.env.NEXT_PUBLIC_FACEBOOK_URL),
+    x: env(process.env.NEXT_PUBLIC_X_URL),
   },
 };
 
-/** tel: link from any phone format ("+91 80653 76767" → "tel:+918065376767"). */
+/** tel: link from any phone format ("+91 97790-68220" → "tel:+919779068220"). */
 export const telHref = (phone: string = SITE.phone) => `tel:${phone.replace(/[^\d+]/g, "")}`;
 
 /** Replace {{EMAIL}} / {{PHONE}} / {{CITY}} / {{URL}} / {{DOMAIN}} placeholders in copy with the live contact details. */
@@ -95,8 +96,7 @@ export const COMPANY_LINKS: NavLink[] = [
 ];
 
 /**
-  The live socialguava.com navbar (Home, Services, About, Testimonials, Contact) plus
-  Insights; each heading opens its sub-pages.
+  Main navigation; each heading opens its sub-pages.
 */
 export const PRIMARY_NAV: NavItem[] = [
   { label: "Home", href: "/" },
@@ -108,18 +108,18 @@ export const PRIMARY_NAV: NavItem[] = [
     items: [
       { label: "About SmartWebCare", href: "/about", description: "Mission, team and philosophy" },
       { label: "Our story", href: "/about/our-story", description: "Why we exist and what we build" },
-      { label: "Founders", href: "/about/founders", description: "Khyati Arora & Kartik Sahni" },
+      { label: "Founder", href: "/about/founders", description: "Jatin Gupta & achievements" },
       { label: "How we work", href: "/about/how-we-work", description: "Process, updates & reporting" },
       { label: "Our values", href: "/about/values", description: "The principles behind the work" },
       { label: "Why SmartWebCare", href: "/about/why-smartwebcare", description: "An honest fit check" },
     ],
   },
   {
-    label: "Testimonials",
+    label: "Achievements",
     href: "/clients",
     panel: "list",
     items: [
-      { label: "Client testimonials", href: "/clients", description: "Work, in our clients' words" },
+      { label: "Achievements & recognition", href: "/clients", description: "Jatin Gupta's awards and milestones" },
       { label: "Working with us", href: "/clients/working-with-us", description: "What being a client is like" },
       { label: "How we measure results", href: "/clients/how-we-measure-results", description: "Metrics that matter" },
     ],
@@ -149,13 +149,13 @@ export const PRIMARY_NAV: NavItem[] = [
   },
 ];
 
-/** Footer columns — same as the live socialguava.com footer. */
+/** Footer columns. */
 export const FOOTER_NAV = {
   quick: [
     { label: "Home", href: "/" },
     { label: "Services", href: "/services" },
     { label: "About", href: "/about" },
-    { label: "Testimonials", href: "/clients" },
+    { label: "Achievements", href: "/clients" },
     { label: "Insights", href: "/insights" },
     { label: "Contact", href: "/contact" },
     { label: "Blog", href: "/blog" },

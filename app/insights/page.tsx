@@ -1,5 +1,5 @@
-import Link from "next/link";
-import { ArrowRight, BookOpen } from "lucide-react";
+import Link from "@/components/ui/intent-link";
+import { ArrowRight, BookOpen } from "@/components/ui/icons";
 import { Breadcrumbs } from "@/components/seo/breadcrumbs";
 import { JsonLd } from "@/components/seo/json-ld";
 import { NetworkField } from "@/components/art/network-field";

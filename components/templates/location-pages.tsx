@@ -1,5 +1,5 @@
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import Link from "@/components/ui/intent-link";
+import { ArrowRight } from "@/components/ui/icons";
 import { Button } from "@/components/ui/button";
 import { FaqList } from "@/components/ui/faq-list";
 import { PageHero } from "@/components/sections/page-hero";
@@ -70,12 +70,13 @@ function localBusinessSchema(city: City, name: string, path: string, description
 }
 
 function QuoteTrio({ seed, city }: { seed: string; city: string }) {
+  if (TESTIMONIALS.length === 0) return null;
   return (
     <Section
       id="clients"
       eyebrow="Client stories"
-      title="What our clients are saying (and sipping on)."
-      lead={`Brands across industries trust SmartWebCare — the same team now working with businesses in ${city}.`}
+      title="What our clients are saying."
+      lead={`What businesses say about working with SmartWebCare — now working with brands in ${city}.`}
     >
       <div className="grid gap-6 md:grid-cols-3">
         {quotesFor(seed).map((t, i) => (
@@ -176,9 +177,9 @@ export function CityPage({ city }: { city: City }) {
         meta={
           <FactRow
             facts={[
-              { label: "Brands served", value: "100+" },
-              { label: "Organic views", value: "100M+" },
-              { label: "Satisfaction", value: "95%" },
+              { label: "Services", value: 28 },
+              { label: "Founder", value: "Jatin Gupta" },
+              { label: "Reply", value: "Call / WhatsApp" },
             ]}
           />
         }

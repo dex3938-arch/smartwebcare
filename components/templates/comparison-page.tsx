@@ -1,4 +1,4 @@
-import { Check, Minus, Trophy } from "lucide-react";
+import { Check, Minus, Trophy } from "@/components/ui/icons";
 import { WaveSeam } from "@/components/sections/wave-seam";
 import { Button } from "@/components/ui/button";
 import { FaqList } from "@/components/ui/faq-list";

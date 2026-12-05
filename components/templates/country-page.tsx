@@ -1,4 +1,4 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowRight } from "@/components/ui/icons";
 import { Button } from "@/components/ui/button";
 import { PageHero } from "@/components/sections/page-hero";
 import { CtaBand } from "@/components/sections/cta-band";
@@ -59,8 +59,7 @@ export function CountryPage({ country }: { country: Country }) {
               ...(regionCount > 1
                 ? [{ label: isIndia ? "States & UTs" : "Regions", value: isIndia ? states.length : regionCount }]
                 : []),
-              { label: "Brands served", value: "100+" },
-              { label: "Organic views", value: "100M+" },
+              { label: "Services", value: 28 },
             ]}
           />
         }

@@ -1,5 +1,5 @@
-import Link from "next/link";
-import { ArrowUpRight, Clock } from "lucide-react";
+import Link from "@/components/ui/intent-link";
+import { ArrowUpRight, Clock } from "@/components/ui/icons";
 import { getTopic, type Insight } from "@/lib/insights";
 import { readingMinutes } from "@/lib/subpages";
 import { stripMarkup } from "@/lib/markup";

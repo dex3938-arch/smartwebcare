@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { WaveSeam } from "@/components/sections/wave-seam";
-import Link from "next/link";
+import Link from "@/components/ui/intent-link";
 import { notFound } from "next/navigation";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight } from "@/components/ui/icons";
 import { Button } from "@/components/ui/button";
 import { FaqList } from "@/components/ui/faq-list";
 import { PageHero } from "@/components/sections/page-hero";

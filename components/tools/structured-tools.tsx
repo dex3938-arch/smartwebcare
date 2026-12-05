@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Calculator, CalendarDays, ClipboardCheck } from "lucide-react";
+import { Calculator, CalendarDays, ClipboardCheck } from "@/components/ui/icons";
 import { Button } from "@/components/ui/button";
 import { ChipGroup, CopyButton, TextInput, toolCard } from "./ui";
 import toolsData from "@/data/tools-data.json";

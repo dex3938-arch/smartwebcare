@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/ui/intent-link";
 import { usePathname } from "next/navigation";
 import { m, AnimatePresence, useReducedMotion } from "motion/react";
-import { Phone, Send } from "lucide-react";
+import { Phone, Send } from "@/components/ui/icons";
 import { SITE, telHref } from "@/lib/site";
 import { whatsappHref } from "@/lib/whatsapp";
 import { track } from "@/lib/track";
@@ -57,7 +57,7 @@ export function ContactDock() {
       {/* ───────── Phones: bottom action bar ───────── */}
       <nav
         aria-label="Quick contact"
-        className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--color-border)] bg-white/95 px-3 pt-2 shadow-[0_-10px_30px_-20px_rgba(8,27,58,0.45)] backdrop-blur-xl md:hidden"
+        className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--color-border)] bg-white px-3 pt-2 shadow-[0_-10px_30px_-20px_rgba(8,27,58,0.45)] md:hidden"
         style={{ paddingBottom: "max(0.5rem, env(safe-area-inset-bottom))" }}
       >
         <div className="mx-auto grid max-w-md grid-cols-3 gap-2">

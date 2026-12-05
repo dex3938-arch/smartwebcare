@@ -1,5 +1,5 @@
-import Link from "next/link";
-import { ArrowUpRight, BookOpen, Wrench } from "lucide-react";
+import Link from "@/components/ui/intent-link";
+import { ArrowUpRight, BookOpen, Wrench } from "@/components/ui/icons";
 import { PageHero } from "@/components/sections/page-hero";
 import { CtaBand } from "@/components/sections/cta-band";
 import { LinkList, Section } from "@/components/sections/blocks";

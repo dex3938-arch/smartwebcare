@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/intent-link";
 import { tokenize } from "@/lib/markup";
 
 /** Renders inline markup ([label](/path), **bold**, `code`) as safe React elements. */

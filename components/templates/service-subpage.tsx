@@ -1,5 +1,5 @@
-import Link from "next/link";
-import { ArrowRight, ArrowUpRight, BookOpen, CalendarDays, Check, ClipboardList, Clock, Gauge, PackageCheck, Route, Sparkles, Target } from "lucide-react";
+import Link from "@/components/ui/intent-link";
+import { ArrowRight, ArrowUpRight, BookOpen, CalendarDays, Check, ClipboardList, Clock, Gauge, PackageCheck, Route, Sparkles, Target } from "@/components/ui/icons";
 import { Button } from "@/components/ui/button";
 import { FaqList } from "@/components/ui/faq-list";
 import { PageHero } from "@/components/sections/page-hero";
@@ -194,7 +194,7 @@ export function ServiceGuideTemplate({ service, page }: { service: Service; page
             <Toc items={toc} />
             <div className="glass mt-8 rounded-2xl p-5">
               <p className="font-semibold text-[var(--color-heading)]">Need help with {service.title.toLowerCase()}?</p>
-              <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">A free 30-minute call with the founders. No obligation.</p>
+              <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">A free 30-minute call with our team. No obligation.</p>
               <Button href="/book-consultation" variant="accent" size="sm" className="mt-4 w-full">
                 Book a call
               </Button>

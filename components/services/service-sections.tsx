@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, CalendarDays, Check, Target } from "lucide-react";
+import { ArrowRight, ArrowUpRight, CalendarDays, Check, Target } from "@/components/ui/icons";
 import { Button } from "@/components/ui/button";
 import { WaveSeam } from "@/components/sections/wave-seam";
 import { Reveal } from "@/components/motion/reveal";

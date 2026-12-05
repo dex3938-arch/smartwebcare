@@ -9,6 +9,7 @@
 | `public/brand/logo.png` | Logo on white for Organization structured data | Derived from the supplied logo |
 | `app/icon.png`, `app/apple-icon.png`, `app/favicon.ico` | Favicons / app icons | Derived from the supplied logo |
 | `public/brand/office-wall.jpg` | Office interior with the SmartWebCare sign | **AI-generated illustration.** The room was generated locally with FLUX.2 (no people, no text); the real logo file was composited onto the wall afterwards. It is not a photo of a real office — replace it with a real photograph when available. |
-| `public/assets/people/khyati-arora.jpg`, `kartik-sahni.jpg` | Founder portraits | The team's original photos from socialguava.com, reused with the owner's confirmed authorization. Byte-identical to the originals. |
+| `public/assets/people/jatin-gupta.jpg` | Founder portrait | Supplied by Jatin Gupta (Dec 2026), cropped to 4:5 |
+| `public/assets/people/jatin-gupta-achievements.jpg` | Achievements card | Award photos from smart10x.in, cropped to the photos only (no Smart10X text or contact details) |
 
 No stock photography, no AI-generated people.
